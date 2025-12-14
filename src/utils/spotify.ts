@@ -1,0 +1,61 @@
+const songSpotifyIds: Record<string, string> = {
+  'Blinding Lights': '0VjIjW4GlUZAMYd2vXMi3b',
+  'Shape of You': '7qiZfU4dY1lWllzX7mPBI',
+  'Someone You Loved': '7qEHsqek33rTcFNT9PFqLf',
+  'Sunflower': '0RiRZpuVRbi7oqRdSMwhQY',
+  'Dance Monkey': '1rgnBhdG2JDFTbYkYRZAku',
+  'One Dance': '1xznGGDReH1oQq0xzbwXa3',
+  'Closer': '7BKLCZ1jbUBVqRi2FVlTVw',
+  'Believer': '0pKJeKJsn6BqG82E3O2IEd',
+  'Señorita': '6v3KW9xbzN5yKLt9YKDYA2',
+  'bad guy': '2Fxmhks0bxGSBdJ92vM42m',
+  'Say You Won\'t Let Go': '5uCax9HTNlzGybIStD3vDh',
+  'As It Was': '4Dvkj6JhhA12EX05fT7y2e',
+  'Starboy': '7MXVkk9YMctZqd1Srtv4MB',
+  'Take Me To Church': '0f8OkMi5dcL1YNkkLwGKZj',
+  'Do I Wanna Know?': '5FVd6KXrgO9B3JPmC8OPst',
+  'Sweater Weather': '2QjOHCTQ1Jl3zawyYOpxh6',
+  'Let Her Go': '1hEBbS1XGhXlBdCW3j6Dkd',
+  'Riptide': '5jGXNEXLuSvu2s3YLfn1MU',
+  'Somebody That I Used To Know': '4wWa9y6GqPRx3x9gRsUMqw',
+  'Smells Like Teen Spirit': '4CeeEOM32jQcH3eN9Q2dGj',
+  'Bohemian Rhapsody': '4u7EnebtmKWzUH433cf5Qv',
+  'Wonderwall': '1D9XKFwcWBpYPYwZGY3y3a',
+  'Mr. Brightside': '003vvx7Niy0yvhvHt4a68B',
+  'In The End': '60a0Rd05X6GQv4LOh1pTes',
+  'Yellow': '3AJwUDP919kvQ9QcozQPxg',
+  'The Less I Know The Better': '6K4t31amVTZDgR3sKmwUJJ',
+  'Let It Happen': '2X485T9Z5Ly0xyaghN73ed',
+  'Dreams': '0ofHAoxe9vBkTCp2UQIavz',
+  'Africa': '2374M0fQpWi3dLnB54qaLX',
+  'Take on Me': '2WfaOiMkCvy7F5fcp2zZ8L',
+  'Hotel California': '40riOy7x9W7GXjyGp4pjAv',
+  'Seven Nation Army': '3dPQuX8Gs42Y7b454ybpMR',
+  'Pumped Up Kicks': '7w87IxuO7BDcJ3YUqCyMTT',
+  'Tongue Tied': '0k10w0xmb1Ye88xUw0sVmH',
+  'Walking On A Dream': '5zb67GjmcA7pVJIGe5e3Tv',
+  'Electric Feel': '4tbjEj0K8VGF9DRZTnGVe1',
+  'Midnight City': '1GxkXlMwML1oSg5eLPiAz3',
+  '1901': '6M8MBFxjfuRHDHX30WGIK2',
+  'What You Know': '1wOZ9TCcBFKndQmWNMTHuK',
+  'Intro': '3nW2YJMilTKd0z6LIY9V4n',
+  'Skinny Love': '01XJjR8yjRf0xv9xATpPpW',
+  'Royals': '2dLLR6qlu5UJ5gk0dKz0h3',
+  'Redbone': '4H3NVjpD4Pls1M5VjLdqPw',
+  'Feel It Still': '5Y6nVWS7z0x3ldfVnFE5T0',
+  'Texas Sun': '42Guc6xYPRQYSBc0S88Nxd',
+  'Pretty Girl': '5nNmj1cLQ3oQs4VZqTEq0M',
+  'Show Me How': '1Y89WLbEZC3Cf86l17VwXh',
+  'Best Friend': '5hiKsUZhvBZ5qZPmqaWz92',
+  'Chandelier': '0BkNPEWJxUx4xDTmIqjPXp',
+  'Diamonds': '7kCJhGOpnYPJyI0Hkvm1jA',
+};
+
+export function getSpotifyEmbed(songName: string): string {
+  const trackId = songSpotifyIds[songName] || '0VjIjW4GlUZAMYd2vXMi3b';
+  return `https://open.spotify.com/embed/track/${trackId}?utm_source=generator`;
+}
+
+export function hasSpotifyEmbed(songName: string): boolean {
+  return songName in songSpotifyIds;
+}

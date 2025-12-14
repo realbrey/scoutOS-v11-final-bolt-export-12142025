@@ -1,0 +1,114 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    min-height: 100vh;
+    min-height: 100dvh;
+    max-width: 100%;
+    width: 100%;
+    -webkit-text-size-adjust: 100%;
+    -moz-text-size-adjust: 100%;
+    -ms-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    touch-action: pan-y;
+    -ms-touch-action: pan-y;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    max-width: 100%;
+    width: 100%;
+    background-color: #020617;
+    touch-action: pan-y;
+    -ms-touch-action: pan-y;
+    overflow-x: hidden;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior: none;
+    position: relative;
+  }
+
+  #root {
+    max-width: 100%;
+    width: 100%;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  body.light {
+    background-color: #ffffff;
+  }
+
+  /* Prevent iOS zoom on input focus */
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  input[type="number"],
+  input[type="url"],
+  input[type="search"],
+  input[type="password"],
+  select,
+  textarea {
+    font-size: 16px !important;
+    -webkit-user-select: text;
+  }
+
+  /* Prevent double-tap zoom on buttons and clickable elements */
+  button,
+  a,
+  [role="button"],
+  [tabindex] {
+    touch-action: manipulation;
+    -ms-touch-action: manipulation;
+    -webkit-touch-callout: none;
+  }
+
+  * {
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  /* Prevent any element from causing horizontal overflow */
+  div, section, article, aside, main, nav, header, footer {
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  /* Scrollable containers should only allow vertical panning */
+  [class*="overflow-y"],
+  [class*="overflow-auto"] {
+    touch-action: pan-y;
+    -ms-touch-action: pan-y;
+  }
+
+  /* Force all containers to respect viewport width */
+  .min-h-screen,
+  [style*="min-height"],
+  [class*="flex"] {
+    max-width: 100vw;
+    overflow-x: hidden;
+  }
+}
+
+@keyframes marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 30s linear infinite;
+  will-change: transform;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}

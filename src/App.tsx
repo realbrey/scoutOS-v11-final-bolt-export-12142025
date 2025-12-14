@@ -1,4 +1,5 @@
-import { useState, useMemo, useEffect } from 'react';
+import { useState, useMemo } from 'react';
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { Tab } from '@headlessui/react';
 import { Sidebar } from './components/Sidebar';
 import { Header } from './components/Header';
@@ -16,12 +17,10 @@ import { SyncWatcher } from './components/SyncWatcher';
 import { ScoutBriefing } from './components/ScoutBriefing';
 import { AskScout } from './components/AskScout';
 import { ScoutLinkScanner } from './components/ScoutLinkScanner';
-import { LandingPage } from './components/LandingPage';
-import { supabase } from './lib/supabase';
+import { HomePage } from './components/HomePage';
 import { Loader2 } from 'lucide-react';
-import type { User } from '@supabase/supabase-js';
 
-function AppContent() {
+function Dashboard() {
   const [minValuation, setMinValuation] = useState(0);
   const [selectedStatuses, setSelectedStatuses] = useState(['TARGET', 'INVESTIGATE', 'BLOCKED']);
   const [selectedRoles, setSelectedRoles] = useState(['Producer', 'Co-Writer', 'Artist']);
@@ -219,53 +218,15 @@ function AppContent() {
 }
 
 function App() {
-  const [user, setUser] = useState<User | null>(null);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    supabase.auth.getSession().then(({ data: { session } }) => {
-      setUser(session?.user ?? null);
-      setLoading(false);
-    });
-
-    const {
-      data: { subscription },
-    } = supabase.auth.onAuthStateChange((_event, session) => {
-      (async () => {
-        setUser(session?.user ?? null);
-      })();
-    });
-
-    return () => subscription.unsubscribe();
-  }, []);
-
-  if (loading) {
-    return (
-      <ThemeProvider>
-        <div className="min-h-screen bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 transition-colors duration-200 flex items-center justify-center">
-          <div className="text-center">
-            <Loader2 className="w-12 h-12 text-emerald-500 dark:text-emerald-400 animate-spin mx-auto mb-4" />
-            <p className="text-lg font-semibold tracking-tight">Loading...</p>
-          </div>
-        </div>
-      </ThemeProvider>
-    );
-  }
-
-  if (!user) {
-    return (
-      <ThemeProvider>
-        <ToastProvider>
-          <LandingPage />
-        </ToastProvider>
-      </ThemeProvider>
-    );
-  }
-
   return (
     <ThemeProvider>
       <ToastProvider>
-        <AppContent />
+        <BrowserRouter>
+          <Routes>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/app/scanner" element={<Dashboard />} />
+          </Routes>
+        </BrowserRouter>
       </ToastProvider>
     </ThemeProvider>
   );

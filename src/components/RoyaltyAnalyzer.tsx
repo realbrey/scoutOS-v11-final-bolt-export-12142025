@@ -303,7 +303,7 @@ export function RoyaltyAnalyzer() {
                 cx="50%"
                 cy="50%"
                 labelLine={false}
-                label={({ name, percentage }) => `${name} ${percentage}%`}
+                label={({ name, payload }) => `${name} ${(payload as any).percentage}%`}
                 outerRadius={80}
                 fill="#8884d8"
                 dataKey="value"
@@ -344,7 +344,7 @@ export function RoyaltyAnalyzer() {
                 cx="50%"
                 cy="50%"
                 labelLine={false}
-                label={({ name, percentage }) => `${percentage}%`}
+                label={({ payload }) => `${(payload as any).percentage}%`}
                 outerRadius={80}
                 fill="#8884d8"
                 dataKey="value"

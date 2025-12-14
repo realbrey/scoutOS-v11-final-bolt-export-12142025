@@ -1,6 +1,7 @@
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { usePipelineData, PipelineStage, CatalogItemFromDB } from '../hooks/usePipelineData';
-import { ArrowRight, X } from 'lucide-react';
+import { ArrowRight, X, Plus } from 'lucide-react';
+import { OffMarketDealForm } from './OffMarketDealForm';
 
 interface PipelineColumn {
   stage: PipelineStage;
@@ -16,7 +17,8 @@ const columns: PipelineColumn[] = [
 ];
 
 export function Pipeline() {
-  const { data: pipelineItems, loading, updateStage, removeFromPipeline, updateStatus } = usePipelineData();
+  const { data: pipelineItems, loading, updateStage, removeFromPipeline, updateStatus, refetch } = usePipelineData();
+  const [isFormOpen, setIsFormOpen] = useState(false);
 
   const pipelineWithCatalog = useMemo(() => {
     return pipelineItems.filter((item) => item.catalogItem != null);
@@ -45,7 +47,13 @@ export function Pipeline() {
   };
 
   const handleRemove = async (itemId: string) => {
-    await removeFromPipeline(itemId);
+    if (window.confirm('Are you sure you want to remove this deal? This will also delete the asset from the database.')) {
+      await removeFromPipeline(itemId);
+    }
+  };
+
+  const handleFormSuccess = () => {
+    refetch(); // Refresh data after adding new deal
   };
 
   if (loading) {
@@ -58,9 +66,25 @@ export function Pipeline() {
 
   return (
     <div className="p-4 md:p-6">
-      <div className="mb-4 md:mb-6">
-        <h2 className="text-xl md:text-2xl font-bold text-white tracking-tight mb-2">Deal Pipeline</h2>
-        <p className="text-sm md:text-base text-slate-400">Track your deals from lead to closing</p>
+      {isFormOpen && (
+        <OffMarketDealForm 
+          onClose={() => setIsFormOpen(false)} 
+          onSuccess={handleFormSuccess} 
+        />
+      )}
+      
+      <div className="mb-4 md:mb-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <h2 className="text-xl md:text-2xl font-bold text-white tracking-tight mb-2">Deal Pipeline</h2>
+          <p className="text-sm md:text-base text-slate-400">Track your deals from lead to closing</p>
+        </div>
+        <button
+          onClick={() => setIsFormOpen(true)}
+          className="flex items-center justify-center gap-2 px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold rounded-lg transition-colors shadow-lg shadow-emerald-900/20"
+        >
+          <Plus className="w-5 h-5" />
+          Add Off-Market Deal Entry
+        </button>
       </div>
 
       <div className="flex flex-col md:grid md:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -102,7 +126,7 @@ export function Pipeline() {
                   items.map((item) => (
                     <DealCard
                       key={item.id}
-                      item={item.catalogItem}
+                      item={item.catalogItem!}
                       pipelineId={item.id}
                       currentStage={column.stage}
                       onStageChange={handleStageChange}

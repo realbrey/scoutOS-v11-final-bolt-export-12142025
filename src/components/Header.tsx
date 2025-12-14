@@ -1,11 +1,10 @@
 import { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { TrendingUp, DollarSign, Target, Radio, Menu, LogOut, User } from 'lucide-react';
 import { CatalogItem } from '../data/catalogData';
 import { generateSignals, Signal } from '../utils/signals';
 import { usePipelineData } from '../hooks/usePipelineData';
 import { BarChart, Bar, XAxis, YAxis, ResponsiveContainer, Cell } from 'recharts';
-import { supabase } from '../lib/supabase';
-import { useToast } from '../context/ToastContext';
 
 interface HeaderProps {
   filteredData: CatalogItem[];
@@ -16,7 +15,7 @@ export function Header({ filteredData, onOpenMobileMenu }: HeaderProps) {
   const { data: pipelineItems } = usePipelineData();
   const [signals, setSignals] = useState<Signal[]>([]);
   const [showUserMenu, setShowUserMenu] = useState(false);
-  const { addToast } = useToast();
+  const navigate = useNavigate();
 
   useEffect(() => {
     setSignals(generateSignals(8));
@@ -26,9 +25,8 @@ export function Header({ filteredData, onOpenMobileMenu }: HeaderProps) {
     return () => clearInterval(interval);
   }, []);
 
-  const handleLogout = async () => {
-    await supabase.auth.signOut();
-    addToast('Signed out successfully', 'success');
+  const handleExit = () => {
+    navigate('/');
   };
 
   const totalDeals = filteredData.length;
@@ -47,23 +45,27 @@ export function Header({ filteredData, onOpenMobileMenu }: HeaderProps) {
   const pipelineData = [
     {
       name: 'Lead',
-      count: pipelineItems.filter((item) => item.stage === 'lead').length,
-      fill: '#10b981',
+      count: pipelineItems.filter((item) => {
+        const status = item.catalogItem?.status?.toLowerCase();
+        return status === 'lead';
+      }).length,
+      fill: '#3b82f6', // blue-500
     },
     {
-      name: 'Negotiation',
-      count: pipelineItems.filter((item) => item.stage === 'negotiation').length,
-      fill: '#059669',
+      name: 'Target',
+      count: pipelineItems.filter((item) => {
+        const status = item.catalogItem?.status?.toLowerCase();
+        return status === 'target';
+      }).length,
+      fill: '#10b981', // emerald-500
     },
     {
-      name: 'Diligence',
-      count: pipelineItems.filter((item) => item.stage === 'diligence').length,
-      fill: '#047857',
-    },
-    {
-      name: 'Closed',
-      count: pipelineItems.filter((item) => item.stage === 'closed').length,
-      fill: '#065f46',
+      name: 'Blocked',
+      count: pipelineItems.filter((item) => {
+        const status = item.catalogItem?.status?.toLowerCase();
+        return status === 'blocked';
+      }).length,
+      fill: '#ef4444', // red-500
     },
   ];
 
@@ -114,11 +116,11 @@ export function Header({ filteredData, onOpenMobileMenu }: HeaderProps) {
             {showUserMenu && (
               <div className="absolute right-0 mt-2 w-48 bg-white dark:bg-slate-800 rounded-lg shadow-xl border border-slate-300 dark:border-slate-700 z-50">
                 <button
-                  onClick={handleLogout}
+                  onClick={handleExit}
                   className="w-full px-4 py-3 text-left text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-lg transition-colors flex items-center gap-2"
                 >
                   <LogOut className="w-4 h-4" />
-                  Sign Out
+                  Exit Demo
                 </button>
               </div>
             )}

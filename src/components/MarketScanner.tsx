@@ -12,7 +12,7 @@ export function MarketScanner({ data }: MarketScannerProps) {
   const { addToast } = useToast();
 
   const handleAddToPipeline = async (item: CatalogItem) => {
-    const result = await addToPipeline(item.id);
+    const result = await addToPipeline(item.id, 'lead', 'Lead');
     if (result.success) {
       addToast(`"${item.song}" added to pipeline`, 'success', 3000);
     } else {

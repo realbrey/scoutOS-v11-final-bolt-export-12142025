@@ -17,7 +17,7 @@ export function ScenarioModeler({ deal }: ScenarioModelerProps) {
 
   const generateScenarioData = () => {
     const years = 10;
-    const data = [];
+    const data: { year: number; bullCumulative: number; baseCumulative: number; bearCumulative: number }[] = [];
 
     for (let year = 0; year <= years; year++) {
       let bullRevenue = ANNUAL_BASE_REVENUE * Math.pow(1.05, year);
@@ -31,9 +31,9 @@ export function ScenarioModeler({ deal }: ScenarioModelerProps) {
         bearRevenue = bearRevenue / inflationFactor;
       }
 
-      const bullCumulative = year === 0 ? -dealValue : (data[year - 1]?.bullCumulative || 0) + bullRevenue;
-      const baseCumulative = year === 0 ? -dealValue : (data[year - 1]?.baseCumulative || 0) + baseRevenue;
-      const bearCumulative = year === 0 ? -dealValue : (data[year - 1]?.bearCumulative || 0) + bearRevenue;
+      const bullCumulative: number = year === 0 ? -dealValue : (data[year - 1]?.bullCumulative || 0) + bullRevenue;
+      const baseCumulative: number = year === 0 ? -dealValue : (data[year - 1]?.baseCumulative || 0) + baseRevenue;
+      const bearCumulative: number = year === 0 ? -dealValue : (data[year - 1]?.bearCumulative || 0) + bearRevenue;
 
       data.push({
         year,

@@ -89,7 +89,7 @@ export function usePipelineData() {
     fetchData();
   }, []);
 
-  const addToPipeline = async (catalogItemId: number, stage: PipelineStage = 'lead') => {
+  const addToPipeline = async (catalogItemId: number, stage: PipelineStage = 'lead', updateStatusTo?: string) => {
     try {
       if (!supabase) {
         return { success: false, error: 'Database not configured' };
@@ -119,7 +119,17 @@ export function usePipelineData() {
 
       if (error) throw error;
 
-      setData([...data, newItem]);
+      // Update catalog item status if requested (e.g. from Market Scanner -> Lead)
+      if (updateStatusTo) {
+          const { error: statusError } = await supabase
+            .from('catalog_items')
+            .update({ status: updateStatusTo })
+            .eq('id', catalogItemId);
+            
+          if (statusError) console.error('Error updating status on add:', statusError);
+      }
+
+      await fetchData(); // Refetch to get joined data
       return { success: true, data: newItem };
     } catch (error) {
       console.error('Error adding to pipeline:', error);
@@ -158,9 +168,27 @@ export function usePipelineData() {
         return { success: false, error: 'Database not configured' };
       }
 
-      const { error } = await supabase.from('pipeline_items').delete().eq('id', id);
+      // First get the catalog_item_id before deleting
+      const itemToDelete = data.find(item => item.id === id);
+      const catalogItemId = itemToDelete?.catalog_item_id;
 
-      if (error) throw error;
+      // Delete from pipeline_items
+      const { error: pipelineError } = await supabase.from('pipeline_items').delete().eq('id', id);
+
+      if (pipelineError) throw pipelineError;
+
+      // Also delete from catalog_items (public.songs) if it exists
+      if (catalogItemId) {
+        const { error: catalogError } = await supabase
+            .from('catalog_items')
+            .delete()
+            .eq('id', catalogItemId);
+            
+        if (catalogError) {
+            console.error('Error deleting from catalog_items:', catalogError);
+            // We don't throw here because pipeline item is already deleted, so UI update should proceed
+        }
+      }
 
       setData(data.filter(item => item.id !== id));
       return { success: true };
